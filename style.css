@@ -1,0 +1,272 @@
+:root {
+  --bg: #eef2e6;
+  --phone-bg: #111613;
+  --screen-bg: #f9fbf7;
+  --card: #ffffff;
+  --ink: #121a16;
+  --muted: #52635a;
+  --lime: #c8f560;
+  --lime-dark: #9ed626;
+  --mint: #d8f3e6;
+  --peach: #ffe5d4;
+  --sky: #dceeff;
+  --lilac: #ece4ff;
+  --border: #e1e8e2;
+  --ok: #15803d;
+  --err: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  justify-content: center;
+  padding: 12px 10px 28px;
+}
+
+.app {
+  width: 100%;
+  max-width: 440px;
+  background: var(--screen-bg);
+  border: 2px solid var(--phone-bg);
+  border-radius: 26px;
+  padding: 16px 14px 20px;
+  box-shadow: 0 14px 32px rgba(18, 26, 22, 0.14);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--mint);
+  color: #0f4c3a;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tab {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+  padding: 10px 10px;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 2px 6px rgba(18, 26, 22, 0.04);
+}
+
+.tab:nth-child(1) {
+  background: var(--mint);
+}
+
+.tab:nth-child(2) {
+  background: var(--peach);
+}
+
+.tab:nth-child(3) {
+  background: var(--sky);
+}
+
+.tab:nth-child(4) {
+  background: var(--lilac);
+}
+
+.tab.active {
+  background: var(--phone-bg);
+  color: var(--lime);
+  border-color: var(--phone-bg);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: 0 6px 18px rgba(18, 26, 22, 0.05);
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+.row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-top: 8px;
+  margin-bottom: 5px;
+}
+
+.input,
+.select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  font-size: 0.92rem;
+  color: var(--ink);
+  background: var(--card);
+}
+
+.select {
+  width: auto;
+  min-width: 150px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0;
+}
+
+.chip {
+  border: none;
+  background: var(--mint);
+  color: var(--ink);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chip:nth-child(2n) {
+  background: var(--peach);
+}
+
+.btn-primary,
+.btn-secondary {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-primary {
+  width: 100%;
+  margin-top: 10px;
+  background: var(--lime);
+  color: var(--phone-bg);
+}
+
+.btn-primary:hover {
+  background: var(--lime-dark);
+}
+
+.btn-secondary {
+  background: var(--sky);
+  color: var(--ink);
+  padding: 8px 12px;
+}
+
+.result-box {
+  margin-top: 12px;
+  padding: 13px;
+  border-radius: 16px;
+  background: var(--screen-bg);
+  border: 1.5px solid var(--border);
+  white-space: pre-line;
+  font-size: 0.9rem;
+}
+
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.option-btn {
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.option-btn:hover {
+  background: var(--mint);
+}
+
+.feedback {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.feedback.ok {
+  color: var(--ok);
+}
+
+.feedback.err {
+  color: var(--err);
+}
+
+.footer {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
