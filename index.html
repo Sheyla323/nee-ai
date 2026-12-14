@@ -1,1 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ñe'ẽ AI — Aprende Guaraní y Tareas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Ñe'ẽ AI</h1>
+    <p>Aprende Guaraní, resuelve tus tareas y practica vocabulario</p>
+  </header>
 
+  <main class="container">
+    <nav class="modes" aria-label="Modos de Ñe'ẽ AI">
+      <button type="button" class="mode-btn active" data-mode="traductor">Traductor</button>
+      <button type="button" class="mode-btn" data-mode="tareas">Tareas</button>
+      <button type="button" class="mode-btn" data-mode="quiz">Quiz</button>
+      <button type="button" class="mode-btn" data-mode="palabra">+ Palabra</button>
+    </nav>
+
+    <section class="card" aria-live="polite">
+      <label for="entradaTexto" id="etiquetaEntrada">Escribe una palabra o frase</label>
+      <textarea id="entradaTexto" rows="4" placeholder="Ejemplo: mba'eichapa, jasy, escuela, aguyje..."></textarea>
+
+      <div class="quick-examples">
+        <span>Ejemplos rápidos:</span>
+        <button type="button" class="chip" data-example="mba'eichapa">mba'eichapa</button>
+        <button type="button" class="chip" data-example="jasy">jasy</button>
+        <button type="button" class="chip" data-example="escuela">escuela</button>
+        <button type="button" class="chip" data-example="aguyje">aguyje</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="botonAccion" class="primary-btn">Traducir</button>
+        <button type="button" id="botonLimpiar" class="secondary-btn">Limpiar</button>
+      </div>
+
+      <div id="resultado" class="resultado">
+        Tu respuesta aparecerá aquí.
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
