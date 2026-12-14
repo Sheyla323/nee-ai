@@ -166,7 +166,6 @@ input:focus {
 }
 
 #btn-accion {
-  background: linear-gradient(135deg, var(--rojo-py), #b81d13);
   color: #ffffff;
   box-shadow: 0 5px 14px rgba(213, 43, 30, 0.22);
 }
@@ -179,66 +178,4 @@ input:focus {
 #btn-limpiar {
   border: 1.5px solid var(--borde-suave);
   background: var(--superficie);
-  color: var(--texto-suave);
-  border-radius: 12px;
-  padding: 10px 15px;
-  margin: 8px 8px 8px 0;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-#btn-limpiar:hover {
-  transform: translateY(-2px);
-  border-color: var(--verde-monte);
-  color: var(--verde-monte);
-}
-
-.secondary-btn {
-  background: rgba(31, 111, 67, 0.12);
-  color: var(--verde-monte);
-  border: 1px solid rgba(31, 111, 67, 0.28);
-}
-
-.secondary-btn:hover {
-  transform: translateY(-2px);
-  background: rgba(31, 111, 67, 0.2);
-}
-
-/* Caja de respuesta con animación de aparición */
-#salida-respuesta {
-  margin-top: 16px;
-  max-width: 640px;
-  padding: 16px 18px;
-  border-radius: 16px;
-  background: var(--superficie);
-  border-left: 5px solid var(--verde-monte);
-  box-shadow: 0 10px 24px rgba(24, 32, 44, 0.07);
-  white-space: pre-line;
-  line-height: 1.55;
-  animation: aparecerRespuesta 0.32s ease;
-}
-
-@keyframes aparecerRespuesta {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body::before,
-  #salida-respuesta,
-  .mode-btn,
-  .chip,
-  #btn-accion,
-  #btn-limpiar,
-  .secondary-btn {
-    animation: none !important;
-    transition: none !important;
-  }
-}
+  color: var(--texto-suave
