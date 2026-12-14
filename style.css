@@ -1,71 +1,331 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ñe'ẽ AI — Aprende Guaraní y Tareas</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <main class="app-contenedor">
-    <div class="paraguay-banner" aria-hidden="true">
-      <svg class="svg-pilcomayo" viewBox="0 0 240 44" width="240" height="44" role="img">
-        <path class="ola-lenta" d="M0 24 Q 30 10, 60 24 T 120 24 T 180 24 T 240 24" fill="none" stroke="#0038a8" stroke-width="4" stroke-linecap="round" />
-        <path class="ola-rapida" d="M0 33 Q 30 22, 60 33 T 120 33 T 180 33 T 240 33" fill="none" stroke="#2b7de9" stroke-width="3" stroke-linecap="round" />
-        <circle cx="212" cy="14" r="6" fill="#d69e2e" />
-      </svg>
-      <span class="sello-py">Pilcomayo · Ñe'ẽ Guaraní</span>
-    </div>
+:root {
+  --rojo-py: #d52b1e;
+  --azul-pilcomayo: #0038a8;
+  --celeste-rio: #2b7de9;
+  --verde-monte: #1f6f43;
+  --dorado-nanduti: #d69e2e;
+  --fondo-arena: #f6f4ef;
+  --superficie: #ffffff;
+  --texto-principal: #18202c;
+  --texto-suave: #4a5568;
+  --borde-suave: #d9dee7;
+}
 
-    <h1>Ñe'ẽ AI</h1>
-    <p>Aprende Guaraní, resuelve tareas y practica vocabulario con estilo paraguayo.</p>
+* {
+  box-sizing: border-box;
+}
 
-    <div class="modes-bar" role="group" aria-label="Modos de Ñe'ẽ AI">
-      <button type="button" class="mode-btn active" data-mode="traductor">Traductor</button>
-      <button type="button" class="mode-btn" data-mode="tareas">Tareas</button>
-      <button type="button" class="mode-btn" data-mode="quiz">Quiz</button>
-      <button type="button" class="mode-btn" data-mode="palabra">+ Palabra</button>
-    </div>
+body {
+  margin: 0;
+  padding: 28px 18px 56px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto-principal);
+  background:
+    radial-gradient(circle at 88% 8%, rgba(43, 125, 233, 0.16), transparent 40%),
+    radial-gradient(circle at 12% 92%, rgba(213, 43, 30, 0.12), transparent 44%),
+    linear-gradient(180deg, #faf8f3 0%, var(--fondo-arena) 100%);
+  position: relative;
+  overflow-x: hidden;
+}
 
-    <div id="campos-texto">
-      <label for="entrada-texto">Escribe una palabra o frase</label>
-      <textarea id="entrada-texto" rows="3" placeholder="Ej: mba'eichapa, jasy, escuela o aguyje..."></textarea>
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: -30%;
+  width: 160%;
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--rojo-py) 0%,
+    var(--dorado-nanduti) 22%,
+    var(--azul-pilcomayo) 50%,
+    var(--celeste-rio) 78%,
+    var(--verde-monte) 100%
+  );
+  animation: corrientePilcomayo 6s ease-in-out infinite alternate;
+  z-index: 30;
+}
 
-      <div class="chips-bar" aria-label="Palabras rápidas en Guaraní">
-        <button type="button" class="chip" data-chip="mba'eichapa">mba'eichapa</button>
-        <button type="button" class="chip" data-chip="jasy">jasy</button>
-        <button type="button" class="chip" data-chip="escuela">escuela</button>
-        <button type="button" class="chip" data-chip="aguyje">aguyje</button>
-      </div>
-    </div>
+@keyframes corrientePilcomayo {
+  0% {
+    transform: translateX(-6%);
+  }
+  100% {
+    transform: translateX(6%);
+  }
+}
 
-    <div id="campos-nueva-palabra" style="display: none;">
-      <label for="nueva-gn">Palabra o frase en Guaraní</label>
-      <input type="text" id="nueva-gn" placeholder="Ej: mbaraka" />
+.app-contenedor {
+  max-width: 680px;
+  margin: 0 auto;
+}
 
-      <label for="nuevo-es">Significado en español</label>
-      <input type="text" id="nuevo-es" placeholder="Ej: guitarra" />
+.encabezado-py {
+  margin-bottom: 18px;
+}
 
-      <label for="nuevo-ejemplo">Ejemplo en Guaraní (opcional)</label>
-      <input type="text" id="nuevo-ejemplo" placeholder="Ej: Che amopu'ã mbaraka." />
-    </div>
+.paraguay-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--borde-suave);
+  box-shadow: 0 4px 12px rgba(0, 56, 168, 0.08);
+  margin-bottom: 10px;
+}
 
-    <div class="acciones-bar">
-      <button type="button" id="btn-accion">Traducir</button>
-      <button type="button" id="btn-limpiar">Limpiar</button>
-    </div>
+.sello-py {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--azul-pilcomayo);
+}
 
-    <div class="dibujo-pie" aria-hidden="true">
-      <svg class="svg-nanduti" viewBox="0 0 64 64" width="44" height="44">
-        <circle cx="32" cy="32" r="24" fill="none" stroke="#d52b1e" stroke-width="2" stroke-dasharray="4 3" />
-        <circle cx="32" cy="32" r="14" fill="none" stroke="#0038a8" stroke-width="2" />
-        <circle cx="32" cy="32" r="5" fill="#1f6f43" />
-      </svg>
-    </div>
+.ola-lenta {
+  animation: moverOla 4.5s ease-in-out infinite alternate;
+}
 
-    <div id="salida-respuesta" aria-live="polite">Tu respuesta aparecerá aquí.</div>
-  </main>
+.ola-rapida {
+  animation: moverOla 3.2s ease-in-out infinite alternate-reverse;
+}
 
-  <script src="script.js"></script>
-</body>
-</html>
+@keyframes moverOla {
+  from {
+    transform: translateX(-4px);
+  }
+  to {
+    transform: translateX(4px);
+  }
+}
+
+h1 {
+  margin: 6px 0;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  letter-spacing: -0.02em;
+  color: var(--azul-pilcomayo);
+}
+
+.subtitulo-py {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.panel-principal {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--borde-suave);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 12px 28px rgba(24, 32, 44, 0.06);
+}
+
+.mode-btn {
+  border: 1.5px solid var(--borde-suave);
+  background: var(--superficie);
+  color: var(--texto-principal);
+  padding: 9px 16px;
+  margin: 0 6px 8px 0;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mode-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--celeste-rio);
+  box-shadow: 0 5px 14px rgba(0, 56, 168, 0.14);
+}
+
+.mode-btn:active {
+  transform: scale(0.97);
+}
+
+.mode-btn.active {
+  background: linear-gradient(135deg, var(--azul-pilcomayo), var(--celeste-rio));
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(0, 56, 168, 0.24);
+}
+
+#campos-texto,
+#campos-nueva-palabra {
+  margin-top: 14px;
+}
+
+#campos-texto label,
+#campos-nueva-palabra label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--texto-principal);
+}
+
+textarea,
+input {
+  width: 100%;
+  padding: 11px 14px;
+  margin-bottom: 10px;
+  border: 1.5px solid var(--borde-suave);
+  border-radius: 12px;
+  background: var(--superficie);
+  color: var(--texto-principal);
+  font-family: inherit;
+  font-size: 0.96rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea:focus,
+input:focus {
+  outline: none;
+  border-color: var(--azul-pilcomayo);
+  box-shadow: 0 0 0 3px rgba(0, 56, 168, 0.14);
+}
+
+.chip {
+  border: 1px dashed var(--dorado-nanduti);
+  background: rgba(214, 158, 46, 0.12);
+  color: var(--texto-principal);
+  padding: 6px 12px;
+  margin: 4px 6px 8px 0;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.chip:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: rgba(214, 158, 46, 0.22);
+  border-style: solid;
+  border-color: var(--rojo-py);
+}
+
+.chip:active {
+  transform: scale(0.97);
+}
+
+#btn-accion,
+.secondary-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 17px;
+  margin: 8px 8px 8px 0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+#btn-accion {
+  background: linear-gradient(135deg, var(--rojo-py), #b81d13);
+  color: #ffffff;
+  box-shadow: 0 5px 15px rgba(213, 43, 30, 0.24);
+}
+
+#btn-accion:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+#btn-accion:active,
+.secondary-btn:active {
+  transform: scale(0.97);
+}
+
+#btn-limpiar {
+  border: 1.5px solid var(--borde-suave);
+  background: var(--superficie);
+  color: var(--texto-suave);
+  border-radius: 12px;
+  padding: 10px 15px;
+  margin: 8px 8px 8px 0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+#btn-limpiar:hover {
+  transform: translateY(-2px);
+  border-color: var(--verde-monte);
+  color: var(--verde-monte);
+}
+
+.secondary-btn {
+  background: rgba(31, 111, 67, 0.12);
+  color: var(--verde-monte);
+  border: 1px solid rgba(31, 111, 67, 0.28);
+}
+
+.secondary-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(31, 111, 67, 0.22);
+}
+
+.dibujo-pie {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.nota-nanduti {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+.svg-nanduti {
+  animation: girarSuave 14s linear infinite;
+}
+
+@keyframes girarSuave {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#salida-respuesta {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--superficie);
+  border-left: 5px solid var(--verde-monte);
+  box-shadow: 0 10px 24px rgba(24, 32, 44, 0.08);
+  white-space: pre-line;
+  line-height: 1.55;
+  animation: aparecerRespuesta 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes aparecerRespuesta {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .ola-lenta,
+  .ola-rapida,
+  .svg-nanduti,
+  #salida-respuesta,
+  .mode-btn,
+  .chip,
+  #btn-accion,
+  #btn-limpiar,
+  .secondary-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}
