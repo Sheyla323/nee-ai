@@ -1,8 +1,76 @@
-<div class="paraguay-banner" aria-hidden="true">
-  <svg class="svg-pilcomayo" viewBox="0 0 240 44" width="240" height="44" role="img">
-    <path class="ola-lenta" d="M0 24 Q 30 10, 60 24 T 120 24 T 180 24 T 240 24" fill="none" stroke="#0038a8" stroke-width="4" stroke-linecap="round" />
-    <path class="ola-rapida" d="M0 33 Q 30 22, 60 33 T 120 33 T 180 33 T 240 33" fill="none" stroke="#2b7de9" stroke-width="3" stroke-linecap="round" />
-    <circle cx="212" cy="14" r="6" fill="#d69e2e" />
-  </svg>
-  <span class="sello-py">Pilcomayo · Ñe'ẽ Guaraní</span>
-</div>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ñe'ẽ AI — Aprende Guaraní y Tareas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-contenedor">
+    <header class="encabezado-py">
+      <div class="paraguay-banner" aria-hidden="true">
+        <svg class="svg-pilcomayo" viewBox="0 0 240 44" width="220" height="40" role="img">
+          <path class="ola-lenta" d="M0 24 Q 30 10, 60 24 T 120 24 T 180 24 T 240 24" fill="none" stroke="#0038a8" stroke-width="4" stroke-linecap="round" />
+          <path class="ola-rapida" d="M0 33 Q 30 22, 60 33 T 120 33 T 180 33 T 240 33" fill="none" stroke="#2b7de9" stroke-width="3" stroke-linecap="round" />
+          <circle cx="212" cy="14" r="6" fill="#d69e2e" />
+        </svg>
+        <span class="sello-py">Río Pilcomayo · Paraguay</span>
+      </div>
+
+      <h1>Ñe'ẽ AI</h1>
+      <p class="subtitulo-py">Aprende Guaraní, resuelve tareas y practica vocabulario con orgullo paraguayo.</p>
+    </header>
+
+    <section class="panel-principal" aria-label="Herramienta de aprendizaje en Guaraní">
+      <div class="modes-bar" role="group" aria-label="Modos de Ñe'ẽ AI">
+        <button type="button" class="mode-btn active" data-mode="traductor">Traductor</button>
+        <button type="button" class="mode-btn" data-mode="tareas">Tareas</button>
+        <button type="button" class="mode-btn" data-mode="quiz">Quiz</button>
+        <button type="button" class="mode-btn" data-mode="palabra">+ Palabra</button>
+      </div>
+
+      <div id="campos-texto">
+        <label for="entrada-texto">Escribe una palabra o frase</label>
+        <textarea id="entrada-texto" rows="3" placeholder="Ej: mba'eichapa, jasy, escuela o aguyje..."></textarea>
+
+        <div class="chips-bar" aria-label="Palabras rápidas en Guaraní">
+          <button type="button" class="chip" data-chip="mba'eichapa">mba'eichapa</button>
+          <button type="button" class="chip" data-chip="jasy">jasy</button>
+          <button type="button" class="chip" data-chip="escuela">escuela</button>
+          <button type="button" class="chip" data-chip="aguyje">aguyje</button>
+        </div>
+      </div>
+
+      <div id="campos-nueva-palabra" style="display: none;">
+        <label for="nueva-gn">Palabra o frase en Guaraní</label>
+        <input type="text" id="nueva-gn" placeholder="Ej: mbaraka" />
+
+        <label for="nuevo-es">Significado en español</label>
+        <input type="text" id="nuevo-es" placeholder="Ej: guitarra" />
+
+        <label for="nuevo-ejemplo">Ejemplo en Guaraní (opcional)</label>
+        <input type="text" id="nuevo-ejemplo" placeholder="Ej: Che amopu'ã mbaraka." />
+      </div>
+
+      <div class="acciones-bar">
+        <button type="button" id="btn-accion">Traducir</button>
+        <button type="button" id="btn-limpiar">Limpiar</button>
+      </div>
+
+      <div class="dibujo-pie" aria-hidden="true">
+        <svg class="svg-nanduti" viewBox="0 0 64 64" width="42" height="42">
+          <circle cx="32" cy="32" r="24" fill="none" stroke="#d52b1e" stroke-width="2" stroke-dasharray="4 3" />
+          <circle cx="32" cy="32" r="14" fill="none" stroke="#0038a8" stroke-width="2" />
+          <circle cx="32" cy="32" r="5" fill="#1f6f43" />
+        </svg>
+        <span class="nota-nanduti">Trama de ñandutí · Guaraní vivo</span>
+      </div>
+
+      <div id="salida-respuesta" aria-live="polite">Tu respuesta aparecerá aquí.</div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
