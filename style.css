@@ -1,222 +1,30 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-:root {
-  --bg-top: #e6f0e4;
-  --bg-bottom: #f8faf6;
-  --card-bg: #ffffff;
-  --soft-bg: #eef5ec;
-  --text-main: #18231b;
-  --text-muted: #526356;
-  --primary: #176644;
-  --primary-dark: #104b32;
-  --gold: #c88a1e;
-  --border: #d5e2d3;
-  --shadow: 0 14px 34px rgba(23, 102, 68, 0.1);
-}
-
-body {
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 65%, #ffffff 100%);
-  color: var(--text-main);
-  min-height: 100vh;
-  padding: 36px 18px 56px;
+.response-box {
+  white-space: pre-line;
   line-height: 1.5;
 }
 
-.header {
-  max-width: 760px;
-  margin: 0 auto 22px;
-  text-align: center;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-top: 5px solid var(--gold);
-  border-radius: 22px;
-  padding: 24px 20px;
-  box-shadow: var(--shadow);
-}
-
-.header h1 {
-  font-size: clamp(2rem, 4.2vw, 2.75rem);
-  font-weight: 800;
-  color: var(--primary);
-  letter-spacing: -0.02em;
-  margin-bottom: 6px;
-}
-
-.header p {
-  color: var(--text-muted);
-  font-size: 1.04rem;
-}
-
-.container {
-  max-width: 760px;
-  margin: 0 auto;
-}
-
-.modes {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.mode-btn {
-  border: 1.5px solid var(--border);
-  background: var(--card-bg);
-  color: var(--text-main);
-  padding: 10px 18px;
-  border-radius: 999px;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.mode-btn:hover {
-  border-color: var(--primary);
-  background: var(--soft-bg);
-  transform: translateY(-1px);
-}
-
-.mode-btn.active {
-  background: var(--primary);
-  color: #ffffff;
-  border-color: var(--primary);
-  box-shadow: 0 6px 16px rgba(23, 102, 68, 0.24);
-}
-
-.card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 26px;
-  box-shadow: var(--shadow);
+#campos-nueva-palabra {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
-.card label {
-  font-weight: 700;
-  font-size: 1.02rem;
-  color: var(--text-main);
+#campos-nueva-palabra input {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.95rem;
 }
 
-textarea {
-  width: 100%;
-  min-height: 120px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  border: 1.5px solid var(--border);
-  background: #fbfdfb;
-  color: var(--text-main);
-  font-family: inherit;
-  font-size: 1rem;
-  resize: vertical;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-textarea:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(23, 102, 68, 0.14);
-}
-
-.quick-examples {
+.quiz-options {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
   gap: 8px;
+  margin-top: 10px;
 }
 
-.quick-examples span {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  font-weight: 700;
-  margin-right: 4px;
-}
-
-.chip {
-  border: 1px solid #c6dbc3;
-  background: var(--soft-bg);
-  color: var(--primary);
-  padding: 6px 13px;
-  border-radius: 999px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.16s ease;
-}
-
-.chip:hover {
-  background: #dcead8;
-  border-color: var(--primary);
-  transform: translateY(-1px);
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 4px;
-}
-
-.primary-btn,
-.secondary-btn {
-  border: none;
-  border-radius: 12px;
-  padding: 12px 22px;
-  font-size: 0.98rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.primary-btn {
-  background: var(--primary);
-  color: #ffffff;
-}
-
-.primary-btn:hover {
-  background: var(--primary-dark);
-}
-
-.secondary-btn {
-  background: #edf2ed;
-  color: var(--text-main);
-}
-
-.secondary-btn:hover {
-  background: #dfe7df;
-}
-
-.resultado {
-  margin-top: 4px;
-  padding: 18px 20px;
-  border-radius: 14px;
-  background: var(--soft-bg);
-  border-left: 4px solid var(--gold);
-  color: var(--text-main);
-  font-size: 0.98rem;
-}
-
-@media (max-width: 560px) {
-  body {
-    padding: 20px 12px 40px;
-  }
-
-  .header,
-  .card {
-    padding: 18px;
-    border-radius: 16px;
-  }
-
-  .actions button {
-    flex: 1;
-  }
+.quiz-option-btn {
+  text-align: left;
+  width: 100%;
 }
