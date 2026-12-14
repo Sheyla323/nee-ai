@@ -1,56 +1,8 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ñe'ẽ AI — Aprende Guaraní y Tareas</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <header class="header">
-    <h1>Ñe'ẽ AI</h1>
-    <p>Aprende Guaraní, resuelve tus tareas y practica vocabulario</p>
-  </header>
-
-  <main class="container">
-    <nav class="modes" aria-label="Modos de Ñe'ẽ AI">
-      <button type="button" class="mode-btn active" data-mode="traductor">Traductor</button>
-      <button type="button" class="mode-btn" data-mode="tareas">Tareas</button>
-      <button type="button" class="mode-btn" data-mode="quiz">Quiz</button>
-      <button type="button" class="mode-btn" data-mode="palabra">+ Palabra</button>
-    </nav>
-
-    <section class="card">
-      <div id="campos-texto">
-        <label for="entrada-texto">Escribe una palabra o frase</label>
-        <textarea id="entrada-texto" rows="3" placeholder="Ejemplo: mba'eichapa, jasy, escuela, aguyje..."></textarea>
-
-        <div class="chips-wrap">
-          <span>Ejemplos rápidos:</span>
-          <div class="chips" id="chips-rapidos">
-            <button type="button" class="chip" data-chip="mba'eichapa">mba'eichapa</button>
-            <button type="button" class="chip" data-chip="jasy">jasy</button>
-            <button type="button" class="chip" data-chip="escuela">escuela</button>
-            <button type="button" class="chip" data-chip="aguyje">aguyje</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="campos-nueva-palabra" style="display: none;">
-        <input type="text" id="nueva-gn" placeholder="Palabra o frase en Guaraní (ej: che irũ)" />
-        <input type="text" id="nuevo-es" placeholder="Significado en español (ej: mi amigo/a)" />
-        <input type="text" id="nuevo-ejemplo" placeholder="Ejemplo de uso opcional (ej: Mba'eichapa che irũ?)" />
-      </div>
-
-      <div class="actions">
-        <button type="button" id="btn-accion" class="primary-btn">Traducir</button>
-        <button type="button" id="btn-limpiar" class="secondary-btn">Limpiar</button>
-      </div>
-
-      <div id="salida-respuesta" class="response-box">Tu respuesta aparecerá aquí.</div>
-    </section>
-  </main>
-
-  <script src="script.js"></script>
-</body>
-</html>
+<div class="paraguay-banner" aria-hidden="true">
+  <svg class="svg-pilcomayo" viewBox="0 0 240 44" width="240" height="44" role="img">
+    <path class="ola-lenta" d="M0 24 Q 30 10, 60 24 T 120 24 T 180 24 T 240 24" fill="none" stroke="#0038a8" stroke-width="4" stroke-linecap="round" />
+    <path class="ola-rapida" d="M0 33 Q 30 22, 60 33 T 120 33 T 180 33 T 240 33" fill="none" stroke="#2b7de9" stroke-width="3" stroke-linecap="round" />
+    <circle cx="212" cy="14" r="6" fill="#d69e2e" />
+  </svg>
+  <span class="sello-py">Pilcomayo · Ñe'ẽ Guaraní</span>
+</div>
